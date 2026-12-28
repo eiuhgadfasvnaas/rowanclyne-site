@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.rowanclyne.com/sitemap.xml
+Sitemap: https://rowanclyne.com/sitemap.xml
