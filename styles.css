@@ -1,0 +1,171 @@
+/* Rowan Clyne v2 — static, no build step, no third-party scripts. */
+@import url("fonts/fonts.css");
+
+:root {
+  --ink: #1b232d;          /* brand navy, a shade deeper than v1 */
+  --ink-2: #3b4552;
+  --night: #0b0f14;        /* hero / philosophy ground */
+  --paper: #f3f0e9;        /* warm ivory */
+  --paper-2: #e9e4d9;
+  --muted: #6d6a63;
+  --rule: rgba(27, 35, 45, 0.16);
+  --rule-light: rgba(243, 240, 233, 0.18);
+  --serif: "Playfair Display", "Iowan Old Style", Georgia, serif;
+  --sans: "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --gutter: clamp(22px, 5vw, 64px);
+  --max: 1240px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+a { color: inherit; }
+p, h1, h2, h3 { margin: 0; }
+h1, h2, h3, .serif { font-family: var(--serif); font-weight: 700; letter-spacing: -0.02em; }
+em, .it { font-family: var(--serif); font-style: italic; font-weight: 400; }
+::selection { background: var(--ink); color: var(--paper); }
+
+.wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+
+/* ── Masthead ───────────────────────────────── */
+.mast {
+  position: relative; z-index: 5;
+  display: flex; align-items: baseline; justify-content: space-between; gap: 24px;
+  padding-top: clamp(22px, 3.2vw, 36px); padding-bottom: 18px;
+}
+.mark {
+  font-family: var(--serif); font-weight: 700; font-size: 1.3rem; letter-spacing: -0.01em;
+  text-decoration: none; white-space: nowrap;
+}
+.nav { display: flex; gap: clamp(18px, 3vw, 40px); }
+.nav a {
+  font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none;
+  padding: 12px 0; /* 44px-ish hit area */
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 8px) / 0 1px no-repeat;
+  transition: background-size .35s ease, opacity .2s;
+  opacity: .78;
+}
+.nav a:hover, .nav a:focus-visible, .nav a[aria-current="page"] { opacity: 1; background-size: 100% 1px; }
+a:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
+
+/* ── Hero (home) ────────────────────────────── */
+.hero {
+  position: relative; min-height: 100svh; color: var(--paper); background: var(--night);
+  display: flex; flex-direction: column; overflow: hidden; isolation: isolate;
+}
+.hero video, .hero .poster {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; z-index: -2;
+}
+.hero::after { /* keeps the dark top dark enough for ivory type, lets the light burst through below */
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(11,15,20,.72) 0%, rgba(11,15,20,.38) 45%, rgba(11,15,20,0) 75%);
+}
+.hero-body { flex: 1; display: flex; align-items: center; padding-bottom: 18vh; }
+.hero h1 {
+  font-size: clamp(3.1rem, 9.4vw, 8.4rem); line-height: .94; letter-spacing: -0.035em; font-weight: 700;
+}
+.hero h1 .amp { font-family: var(--serif); font-style: italic; font-weight: 400; color: rgba(243,240,233,.62); }
+.hero .lede {
+  margin-top: clamp(22px, 3vw, 34px); max-width: 34ch; text-wrap: balance;
+  font-family: var(--serif); font-style: italic; font-size: clamp(1.15rem, 2vw, 1.45rem); line-height: 1.4;
+  color: rgba(243,240,233,.86);
+}
+
+/* ── Intro (home) ───────────────────────────── */
+.intro { padding-block: clamp(88px, 14vw, 180px); }
+.intro .grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(28px, 6vw, 96px); align-items: start; }
+.intro h2 { font-size: clamp(3rem, 7.6vw, 6.4rem); line-height: .95; letter-spacing: -0.035em; }
+.intro p { font-size: clamp(1.08rem, 1.6vw, 1.3rem); line-height: 1.7; color: var(--ink-2); max-width: 36em; padding-top: .7em; text-wrap: pretty; }
+.cta {
+  display: inline-flex; align-items: center; gap: 14px; margin-top: 40px;
+  font-family: var(--serif); font-style: italic; font-size: 1.35rem; text-decoration: none;
+  padding: 6px 0; border-bottom: 1px solid var(--rule);
+  transition: border-color .3s, gap .3s;
+}
+.cta::after { content: "→"; font-style: normal; font-family: var(--sans); font-size: 1rem; transition: transform .3s; }
+.cta:hover { border-color: currentColor; }
+.cta:hover::after { transform: translateX(4px); }
+
+/* ── Interior page head ─────────────────────── */
+.page-head { padding-block: clamp(72px, 12vw, 150px) clamp(40px, 6vw, 72px); }
+.label {
+  font-size: 0.74rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted);
+  display: flex; align-items: center; gap: 14px; margin-bottom: 22px;
+}
+.label::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+.page-head h1 { font-size: clamp(3rem, 8vw, 7rem); line-height: .95; letter-spacing: -0.035em; }
+
+/* ── Focus list ─────────────────────────────── */
+.services { list-style: none; margin: 0 0 clamp(80px, 12vw, 160px); padding: 0; border-top: 1px solid var(--rule); counter-reset: svc; }
+.services li {
+  counter-increment: svc;
+  display: grid; grid-template-columns: 4.5rem minmax(0, 5fr) minmax(0, 7fr); gap: clamp(16px, 4vw, 64px);
+  padding: clamp(34px, 5vw, 56px) 0; border-bottom: 1px solid var(--rule);
+}
+.services li::before {
+  content: counter(svc, decimal-leading-zero);
+  font-family: var(--serif); font-style: italic; font-size: 1.05rem; color: var(--muted); padding-top: .35em;
+}
+.services h2 { font-size: clamp(1.7rem, 3vw, 2.5rem); line-height: 1.08; letter-spacing: -0.02em; }
+.services p { color: var(--ink-2); font-size: 1.06rem; max-width: 34em; padding-top: .3em; text-wrap: pretty; }
+
+/* ── Philosophy (dark) ──────────────────────── */
+body.dark { background: var(--night); color: var(--paper); }
+body.dark .label { color: rgba(243,240,233,.55); }
+body.dark .foot { color: rgba(243,240,233,.5); }
+.creed { min-height: calc(100svh - 160px); display: flex; flex-direction: column; justify-content: center; padding-block: 60px 100px; }
+.creed h1 { font-size: clamp(2.8rem, 7.6vw, 6.6rem); line-height: .98; letter-spacing: -0.035em; max-width: 13ch; }
+.creed .beat { font-size: clamp(1.2rem, 2.1vw, 1.6rem); line-height: 1.45; margin-top: .6em; font-family: var(--serif); font-style: italic; font-weight: 400; color: rgba(243,240,233,.6); letter-spacing: -0.02em; }
+.creed .close { margin-top: clamp(40px, 6vw, 72px); max-width: none; font-size: clamp(1.2rem, 2.1vw, 1.6rem); line-height: 1.45; color: rgba(243,240,233,.88); font-family: var(--serif); font-weight: 700; letter-spacing: -0.01em; }
+.creed .close::before { content: ""; display: block; width: 40px; height: 1px; background: currentColor; opacity: .5; margin-bottom: 28px; }
+
+/* ── Contact / 404 ──────────────────────────── */
+.contact { min-height: calc(100svh - 170px); display: flex; flex-direction: column; justify-content: center; padding-block: 40px 100px; }
+.contact h1 { font-size: clamp(3rem, 8vw, 7rem); line-height: .95; letter-spacing: -0.035em; }
+.contact .sub { font-family: var(--serif); font-style: normal; font-weight: 700; font-size: clamp(3rem, 8vw, 7rem); line-height: .95; letter-spacing: -0.035em; color: var(--muted); margin-top: .1em; }
+.contact .sub.small { line-height: 1.6; letter-spacing: 0; font-weight: 400; font-family: var(--sans); font-style: normal; font-size: 1.1rem; color: var(--ink-2); margin-top: 28px; max-width: 34em; }
+.mail {
+  display: inline-block; margin-top: clamp(40px, 7vw, 80px); align-self: flex-start;
+  font-family: var(--serif); font-weight: 700; font-size: clamp(1.5rem, 4.4vw, 3.4rem); letter-spacing: -0.02em; text-decoration: none;
+  border-bottom: 1px solid var(--rule); padding-bottom: 6px; transition: border-color .3s;
+  word-break: break-word;
+}
+.mail:hover { border-color: currentColor; }
+
+/* ── Footer ─────────────────────────────────── */
+.foot {
+  padding-top: 0; padding-bottom: 28px;
+  display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+  font-size: 0.78rem; letter-spacing: 0.08em; color: var(--muted);
+}
+.foot::before { content: ""; flex-basis: 100%; height: 1px; background: currentColor; opacity: .3; margin-bottom: 6px; }
+.foot .nav a { font-size: 0.72rem; padding: 0; }
+
+/* ── Entrance motion (CSS only; content is never hidden without it) ── */
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise 1.1s cubic-bezier(.2,.7,.2,1) both; }
+  .rise.d1 { animation-delay: .12s; } .rise.d2 { animation-delay: .28s; } .rise.d3 { animation-delay: .5s; } .rise.d4 { animation-delay: .9s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+}
+@media (prefers-reduced-motion: reduce) { .hero video { display: none; } }
+
+/* ── Small screens ──────────────────────────── */
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .mast { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .nav { gap: 22px; }
+  .intro .grid { grid-template-columns: 1fr; }
+  .intro p { padding-top: 0; }
+  .services li { grid-template-columns: 1fr; gap: 10px; }
+  .services li::before { padding-top: 0; }
+  .hero-body { padding-bottom: 26vh; }
+}
