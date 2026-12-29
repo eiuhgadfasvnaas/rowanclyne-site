@@ -169,3 +169,14 @@ body.dark .foot { color: rgba(243,240,233,.5); }
   .services li::before { padding-top: 0; }
   .hero-body { padding-bottom: 26vh; }
 }
+
+/* SEO/GEO additions */
+.intro p.where { font-size: .95rem; color: var(--muted); padding-top: 1.4em; letter-spacing: .01em; }
+.contact .where { margin-top: 22px; font-size: .9rem; color: var(--muted); letter-spacing: .02em; }
+.standfirst { margin-top: clamp(22px, 3vw, 34px); max-width: 38em; font-size: clamp(1.05rem, 1.5vw, 1.25rem); line-height: 1.65; color: var(--ink-2); text-wrap: pretty; }
+.standfirst a, .services p a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.services p.terms { font-size: .84rem; color: var(--muted); letter-spacing: .02em; padding-top: .9em; line-height: 1.6; }
+.services.plain li { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.services.plain li::before { content: none; }
+.foot span a { color: inherit; text-decoration: none; }
+.foot span a:hover { text-decoration: underline; }
